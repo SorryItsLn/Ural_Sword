@@ -1,11 +1,41 @@
-<section class="section section--muted" id="tickets">
+<section class="section section--light" id="tickets">
   <div class="container">
     <h2 class="section__title">Билеты</h2>
     <p class="section__lead">
-      Вход для зрителей — по билетам. Продажа откроется позже, билеты появятся на этой странице.
+      Три категории мест на трибуне. Для детей, студентов и льготных категорий — специальные цены.
     </p>
 
-    <!-- Сюда виджет Ticketscloud — код пришлёт Татьяна -->
-    <div class="tickets__widget">Билеты скоро в продаже</div>
+    <ul class="tickets">
+      @for (ticket of tickets; track ticket.title) {
+        <li class="tickets__card" [class.tickets__card--free]="ticket.free">
+          <h3 class="tickets__title">{{ ticket.title }}</h3>
+
+          @if (ticket.age) {
+            <p class="tickets__age">{{ ticket.age }}</p>
+          }
+
+          @if (ticket.free) {
+            <p class="tickets__free">Бесплатно</p>
+          } @else {
+            <p class="tickets__price">
+              <span class="tickets__price-muted">от</span>
+              <span class="tickets__price-value">{{ ticket.priceFrom }} ₽</span>
+              <span class="tickets__price-muted">до</span>
+              <span class="tickets__price-value">{{ ticket.priceTo }} ₽</span>
+            </p>
+          }
+        </li>
+      }
+    </ul>
+
+    <div class="tickets__footer">
+      <p class="tickets__hint">
+        Цена зависит от категории места на трибуне. Льготный билет выдаётся по документу,
+        подтверждающему льготу. Продажа откроется позже — следите за новостями группы.
+      </p>
+      <app-ticket-button class="tickets__cta" href="#ticket-widget" />
+    </div>
+
+    <div class="tickets__widget" id="ticket-widget"></div>
   </div>
 </section>

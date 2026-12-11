@@ -1,8 +1,34 @@
-<section class="section section--muted" id="school">
+<section class="section section--light" id="school">
   <div class="container">
-    <h2 class="section__title">Школа ИСБ Пермь</h2>
-    <div class="school__stub">
-      Скоро здесь: тренеры школы, фото с тренировок и запись на пробную тренировку
+    <app-photo
+      class="school__banner"
+      src="assets/img/isb-scholl-perm.jpg"
+      label="фото школы"
+      alt="Школа исторического средневекового боя «ИСБ Пермь»"
+    />
+
+    <div class="school__inner">
+      <div class="school__intro">
+        <h2 class="section__title">Школа ИСБ Пермь</h2>
+        <p class="school__lead">
+          Научиться владеть мечом можно и в Перми — приходите на тренировки школы исторического
+          средневекового боя.
+        </p>
+        <p class="school__address">Адрес: Пермь, ул. Дружбы, 34а</p>
+      </div>
+
+      <div class="school__guarantees">
+        <h3 class="school__subtitle">На наших тренировках мы гарантируем</h3>
+        <ul class="school__list">
+          @for (item of training; track item) {
+            <li class="school__item">{{ item }}</li>
+          }
+        </ul>
+      </div>
+
+      <a class="btn school__cta" [href]="vkUrl" target="_blank" rel="noopener">
+        Группа школы во ВКонтакте
+      </a>
     </div>
   </div>
 </section>

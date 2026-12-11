@@ -1,24 +1,33 @@
-<section class="section" id="program">
-  <div class="container">
-    <h2 class="section__title">Программа</h2>
-    <p class="section__lead">
-      6 февраля 2027 года. Расписание может немного сдвигаться по ходу турнира.
+<section class="section schedule" id="program">
+  <img class="schedule__bg" src="assets/img/gallery-05.jpg" alt="" />
+  <div class="schedule__overlay"></div>
+
+  <div class="container schedule__inner">
+    <p class="schedule__eyebrow">6 февраля · СК «Сухарева»</p>
+    <h2 class="section__title schedule__title">Расписание</h2>
+    <p class="section__lead schedule__lead">
+      Один день, пять событий. Время может немного сдвигаться по ходу турнира.
     </p>
 
-    @if (schedule.length) {
-      <ol class="program">
-        @for (item of schedule; track $index) {
-          <li class="program__item">
-            <span class="program__time">{{ item.time }}</span>
-            <span class="program__title">{{ item.title }}</span>
+    <div class="schedule__day">
+      <div class="schedule__date">
+        <span class="schedule__date-value">06.02</span>
+        <span class="schedule__date-meta">суббота<br />2027</span>
+      </div>
+
+      <ul class="schedule__list">
+        @for (item of schedule; track item.time) {
+          <li class="schedule__item">
+            <span class="schedule__time">{{ item.time }}</span>
+            <span class="schedule__event">{{ item.title }}</span>
           </li>
         }
-      </ol>
-    } @else {
-      <p class="program__note">
-        Подробности программы и расписание соревнований опубликуем позже — следите за новостями
-        группы.
-      </p>
-    }
+      </ul>
+    </div>
+
+    <div class="schedule__footer">
+      <p class="schedule__footer-text">Вход для зрителей — по билетам</p>
+      <app-ticket-button class="schedule__cta" href="#tickets" />
+    </div>
   </div>
 </section>

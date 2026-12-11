@@ -1,19 +1,25 @@
-<section class="section section--muted" id="partners">
+<section class="section partners" id="partners">
   <div class="container">
-    <h2 class="section__title">Партнеры</h2>
-    <p class="section__lead">Турнир проходит при поддержке партнёров и друзей «Меча Урала».</p>
+    <h2 class="partners__title">При поддержке</h2>
 
-    <ul class="partners">
-      @for (partner of partners; track $index) {
+    <ul class="partners__list">
+      @for (partner of partners; track partner.name) {
         <li class="partners__item">
-          <app-photo
-            class="partners__logo"
-            [src]="partner.logo"
-            [alt]="partner.name"
-            label="логотип"
-            fit="contain"
-          />
-          <p class="partners__name">{{ partner.name }}</p>
+          <a
+            class="partners__link"
+            [href]="partner.url"
+            [attr.aria-label]="partner.name"
+            target="_blank"
+            rel="noopener"
+          >
+            <app-photo
+              class="partners__icon"
+              [src]="partner.icon"
+              [alt]="partner.name"
+              label="логотип"
+              fit="contain"
+            />
+          </a>
         </li>
       }
     </ul>

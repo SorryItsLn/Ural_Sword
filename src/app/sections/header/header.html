@@ -1,25 +1,32 @@
 <header class="header">
-  <div class="container header__inner">
-    <nav class="header__nav" [class.header__nav--open]="isMenuOpen()">
-      @for (link of leftLinks; track link.href) {
-        <a class="header__link" [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
-      }
-    </nav>
-
+  <div class="header__inner">
     <a class="header__logo" href="#top" (click)="closeMenu()">
-      <img src="logo.svg" alt="Ural Sword" width="160" height="64" />
+      <img src="assets/img/logo.jpg" alt="Ural Blade" width="56" height="56" />
     </a>
 
-    <nav class="header__nav" [class.header__nav--open]="isMenuOpen()">
-      @for (link of rightLinks; track link.href) {
-        <a class="header__link" [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
-      }
-    </nav>
+    <div class="header__bar" id="header-menu" [class.header__bar--open]="isMenuOpen()">
+      <nav class="header__nav">
+        @for (link of links; track link.href) {
+          <a class="header__link" [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+        }
+      </nav>
+
+      <app-ticket-button
+        class="header__cta"
+        shape="plain"
+        [href]="cta.href"
+        (click)="closeMenu()"
+      />
+      <a class="header__secondary" [href]="secondary.href" (click)="closeMenu()">
+        {{ secondary.label }}
+      </a>
+    </div>
 
     <button
       class="header__burger"
       type="button"
       aria-label="Меню"
+      aria-controls="header-menu"
       [attr.aria-expanded]="isMenuOpen()"
       (click)="toggleMenu()"
     >

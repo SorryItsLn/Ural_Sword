@@ -1,5 +1,3 @@
-// Блок организаторов временно убран со страницы (см. app.html) — данные появятся позже.
-// Чтобы вернуть: добавить <app-organizers /> в app.html и импорт в app.ts.
 import { Component } from '@angular/core';
 
 import { Photo } from '../../shared/photo/photo';

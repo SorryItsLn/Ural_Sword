@@ -1,13 +1,5 @@
 import { Component, ElementRef, afterNextRender, inject, input, signal } from '@angular/core';
 
-/**
- * Слот под картинку. Пока файла нет (или он битый) — показывает зелёную заглушку,
- * поэтому вёрстка не «прыгает». Положить файл по пути из src —
- * и фото появится без правок кода.
- *
- * Пропорции задаёт родитель через класс на элементе:
- *   <app-photo class="about__photo" src="assets/img/about-2.jpg" label="фото" />
- */
 @Component({
   selector: 'app-photo',
   styleUrl: './photo.scss',

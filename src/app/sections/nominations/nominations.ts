@@ -9,7 +9,6 @@ import { Photo } from '../../shared/photo/photo';
   templateUrl: './nominations.html',
 })
 export class Nominations {
-  // Из анонса турнира: командные бои 5×5 и 12×12
   protected readonly nominations = [
     {
       title: '5×5',

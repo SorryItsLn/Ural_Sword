@@ -7,6 +7,11 @@
   min-height: calc(100svh - #{v.$header-height});
   overflow: hidden;
 
+  @media (min-width: v.$bp-desktop) {
+    min-height: 100svh;
+    margin-top: calc(-1 * #{v.$header-height});
+  }
+
   &__media {
     position: absolute;
     inset: 0;
@@ -52,6 +57,11 @@
   &__actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
+
+    .btn {
+      min-height: 56px;
+    }
   }
 }

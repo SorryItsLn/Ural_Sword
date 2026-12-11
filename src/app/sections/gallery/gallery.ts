@@ -9,7 +9,6 @@ import { Photo } from '../../shared/photo/photo';
   templateUrl: './gallery.html',
 })
 export class Gallery {
-  // 8 кадров. №01 и №05 широкие (2:1, занимают две колонки), остальные квадратные.
   protected readonly items = [
     { src: 'assets/img/gallery-01.jpg', isWide: true },
     { src: 'assets/img/gallery-02.jpg', isWide: false },

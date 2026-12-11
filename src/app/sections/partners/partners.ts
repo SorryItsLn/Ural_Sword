@@ -1,5 +1,3 @@
-// Блок партнёров временно убран со страницы (см. app.html) — данные появятся позже.
-// Чтобы вернуть: добавить <app-partners /> в app.html и импорт в app.ts.
 import { Component } from '@angular/core';
 
 import { Photo } from '../../shared/photo/photo';
@@ -11,9 +9,19 @@ import { Photo } from '../../shared/photo/photo';
   templateUrl: './partners.html',
 })
 export class Partners {
-  // logo — png с прозрачным фоном, пропорции 3:2
-  protected readonly partners = Array.from({ length: 6 }, (_, i) => ({
-    name: '<Партнёр>',
-    logo: `assets/img/partner-${i + 1}.png`,
-  }));
+  protected readonly partners = [
+    { name: 'Клуб «Берн»', url: 'https://vk.ru/uber_bern', icon: 'assets/img/uber-bern-icon.jpg' },
+    {
+      name: 'Меч России',
+      url: 'https://vk.ru/mechrossii',
+      icon: 'assets/img/russia_blade_icon.jpg',
+    },
+    { name: 'Путь меча', url: 'https://vk.ru/mechrossii', icon: 'assets/img/sword_way_icon.jpg' },
+    { name: 'ИСБ России', url: 'https://vk.ru/hmbrussia', icon: 'assets/img/isb_russia_icon.jpg' },
+    {
+      name: 'Школы ИСБ России',
+      url: 'https://vk.ru/hmbschools',
+      icon: 'assets/img/isb_schols_icon.jpg',
+    },
+  ];
 }

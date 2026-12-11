@@ -7,8 +7,11 @@ import {
   viewChild,
 } from '@angular/core';
 
+import { TicketButton } from '../../shared/ticket-button/ticket-button';
+
 @Component({
   selector: 'app-hero',
+  imports: [TicketButton],
   styleUrl: './hero.scss',
   templateUrl: './hero.html',
 })
@@ -17,8 +20,6 @@ export class Hero {
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
-    // Видео — фон первого экрана: не крутим его, когда он ушёл из вида,
-    // и показываем статичный кадр тем, кто просил меньше анимации.
     afterNextRender(() => {
       const video = this.video()?.nativeElement;
       if (!video) {
@@ -33,9 +34,7 @@ export class Hero {
           video.pause();
           return;
         }
-        void video.play().catch(() => {
-          // Браузер может запретить автоплей — тогда останется постер
-        });
+        void video.play().catch(() => {});
       };
 
       const observer = new IntersectionObserver(([entry]) => {

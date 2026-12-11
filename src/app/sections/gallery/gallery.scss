@@ -21,7 +21,6 @@
   &__item {
     aspect-ratio: 1;
 
-    // Слот фото растягиваем на всю плитку
     app-photo {
       height: 100%;
     }

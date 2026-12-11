@@ -1,12 +1,82 @@
 @use 'variables' as v;
 
-.school__stub {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 320px;
-  border: 2px dashed v.$color-border;
-  border-radius: 8px;
-  color: v.$color-text-muted;
-  text-align: center;
+.section--light {
+  background: v.$color-white;
+  color: v.$color-ink;
+
+  .section__title {
+    color: v.$color-ink;
+  }
+
+  .section__lead {
+    color: v.$color-ink-muted;
+  }
+}
+
+.school {
+  &__banner {
+    aspect-ratio: 5 / 2;
+    margin-bottom: 32px;
+  }
+
+  &__inner {
+    display: grid;
+    gap: 32px;
+  }
+
+  &__address {
+    margin-top: 12px;
+    color: v.$color-ink;
+    font-weight: 700;
+  }
+
+  &__subtitle {
+    margin-bottom: 16px;
+    color: v.$color-ink;
+    font-size: 22px;
+  }
+
+  &__list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 20px;
+    color: v.$color-ink-muted;
+
+    li::marker {
+      color: v.$color-green;
+    }
+  }
+
+  &__cta {
+    justify-self: stretch;
+    text-align: center;
+
+    @media (min-width: v.$bp-desktop) {
+      justify-self: start;
+    }
+  }
+
+  @media (min-width: v.$bp-desktop) {
+    &__inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        'intro list'
+        'cta list';
+      column-gap: 64px;
+      align-items: start;
+    }
+
+    &__intro {
+      grid-area: intro;
+    }
+
+    &__guarantees {
+      grid-area: list;
+    }
+
+    &__cta {
+      grid-area: cta;
+    }
+  }
 }

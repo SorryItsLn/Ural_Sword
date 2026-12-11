@@ -1,28 +1,63 @@
 @use 'variables' as v;
 
 .partners {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  padding: 32px 0;
+  background: v.$color-bg-muted;
+  color: v.$color-white;
 
-  @media (min-width: v.$bp-tablet) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  @media (min-width: v.$bp-desktop) {
-    grid-template-columns: repeat(6, 1fr);
-  }
-
-  &__logo {
-    aspect-ratio: 3 / 2;
-    margin-bottom: 8px;
-  }
-
-  &__name {
-    color: v.$color-text-muted;
+  &__title {
+    color: v.$color-white;
+    font-size: 20px;
+    letter-spacing: 0.12em;
     text-align: center;
+    text-transform: uppercase;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    max-width: 900px;
+    margin: 24px auto 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: v.$bp-tablet) {
+      gap: 24px;
+    }
+  }
+
+  &__item {
+    width: calc((100% - 32px) / 3);
+
+    @media (min-width: v.$bp-tablet) {
+      width: calc((100% - 96px) / 5);
+    }
+  }
+
+  &__link {
+    display: block;
+    aspect-ratio: 1;
+    padding: 16px;
+    border: 2px solid v.$color-gold;
+    border-radius: 8px;
+    background: v.$color-white;
+    filter: drop-shadow(0 10px 24px rgba(v.$color-brand-deep, 0.22));
+    transition:
+      border-color 0.2s,
+      filter 0.2s;
+
+    &:hover {
+      border-color: v.$color-accent-hover;
+      filter: drop-shadow(0 12px 28px rgba(v.$color-brand-deep, 0.32));
+    }
+  }
+
+  &__icon {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    background: transparent;
   }
 }

@@ -1,0 +1,37 @@
+@use 'variables' as v;
+
+:host {
+  display: inline-flex;
+}
+
+.ticket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--ticket-height, 56px);
+  padding: var(--ticket-padding, 0 52px);
+  background: v.$color-blood;
+  color: v.$color-gold;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.2s;
+  -webkit-mask:
+    radial-gradient(circle 12px at 0 50%, transparent 98%, #000 100%) left / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% 50%, transparent 98%, #000 100%) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 12px at 0 50%, transparent 98%, #000 100%) left / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% 50%, transparent 98%, #000 100%) right / 51% 100% no-repeat;
+
+  &--plain {
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  &:hover {
+    background: v.$color-blood-hover;
+  }
+}
