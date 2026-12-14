@@ -162,18 +162,18 @@ ffmpeg -y -ss 16.5 -t 8 -i source-media/hero-source.mp4 -an -vf "hqdn3d=2:1:3:3"
   (Event + SportsOrganization).
 - Меняете дату или площадку — обновите согласованно: `index.html` (meta + JSON-LD), `hero.html`,
   `about.html`, `program.html`. Даты в JSON-LD — ISO 8601 с часовым поясом Перми `+05:00`.
-- Абсолютные URL (canonical, `og:url`, `og:image`, `@id`) сейчас указывают на GitHub Pages
-  `https://sorryitsln.github.io/Ural_Sword/`. При переезде на свой домен заменить **все**
-  вхождения в `index.html`.
+- Абсолютные URL (canonical, `og:url`, `og:image`, `@id`) указывают на домен
+  `https://bladeurals.ru/`. При смене домена заменить **все** вхождения в `index.html`.
 - Страница пререндерится в статический HTML: важный контент должен быть в шаблоне, а не
   подгружаться только в браузере.
 
 ## 9. Деплой
 
-Push в `main` → GitHub Actions (`.github/workflows/deploy.yml`) → GitHub Pages. Сборка идёт с
-конфигурацией `production,github-pages`, `baseHref` — `/Ural_Sword/`. Поэтому пути к ассетам
-только относительные: `assets/img/...`, `logo.svg`, без ведущего `/`. Не менять `baseHref` без
-смены репозитория или домена.
+Сайт живёт на домене `bladeurals.ru` в корне. Push в `main` → GitHub Actions
+(`.github/workflows/deploy.yml`) → GitHub Pages с привязанным доменом. Сборка идёт с
+конфигурацией `production,github-pages`, `baseHref` — `/`. Поэтому пути к ассетам только
+относительные: `assets/img/...`, `logo.svg`, без ведущего `/`. Если сайт понадобится отдать
+из подпапки (например, `github.io/Ural_Sword/`), нужен отдельный конфиг с другим `baseHref`.
 
 Отдельный workflow `ci.yml` собирает проект на pull request и на ветках (кроме `main`). Если
 `npm run build` падает, деплой не публикует сайт: в `deploy.yml` публикация ждёт успешной

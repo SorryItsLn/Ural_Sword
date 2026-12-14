@@ -85,7 +85,7 @@ source-media/           исходники медиа, в git не попада�
 
 ## Стили
 
-Все цвета — в `src/styles/variables.scss`. 
+Все цвета — в `src/styles/variables.scss`.
 
 В компоненте:
 
