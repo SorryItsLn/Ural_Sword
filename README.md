@@ -1,5 +1,7 @@
 # Ural Blade — лендинг турнира
 
+[![CI](https://github.com/SorryItsLn/Ural_Sword/actions/workflows/ci.yml/badge.svg)](https://github.com/SorryItsLn/Ural_Sword/actions/workflows/ci.yml)
+
 Одностраничный сайт турнира по историческому средневековому бою «Клинок Урала» в Перми и школы
 «ИСБ Пермь». Турнир — 6 февраля 2027 года, СК «Сухарева», шоссе Космонавтов, 158А.
 
@@ -79,7 +81,7 @@ public/
 
 PHOTOS.md               чек-лист картинок: что куда и в каких пропорциях
 AGENTS.md               правила работы над сайтом (для людей и ИИ)
-.github/workflows/      деплой на GitHub Pages
+.github/workflows/      ci.yml — сборка на PR и ветках, deploy.yml — публикация на GitHub Pages
 source-media/           исходники медиа, в git не попадает
 ```
 
