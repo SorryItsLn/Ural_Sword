@@ -19,6 +19,7 @@
   text-decoration: none;
   text-transform: uppercase;
   transition: background 0.2s;
+  cursor: pointer;
   -webkit-mask:
     radial-gradient(circle 12px at 0 50%, transparent 98%, #000 100%) left / 51% 100% no-repeat,
     radial-gradient(circle 12px at 100% 50%, transparent 98%, #000 100%) right / 51% 100% no-repeat;
