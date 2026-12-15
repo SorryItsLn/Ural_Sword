@@ -49,6 +49,16 @@
     letter-spacing: 0.04em;
   }
 
+  &__subtitle {
+    display: block;
+    margin-top: 12px;
+    color: v.$color-text-muted;
+    font-family: v.$font-body;
+    font-size: clamp(13px, 2.2vw, 19px);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
   &__meta {
     margin: 16px 0 32px;
     font-size: clamp(18px, 3vw, 24px);
