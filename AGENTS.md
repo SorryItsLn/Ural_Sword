@@ -166,6 +166,9 @@ ffmpeg -y -ss 16.5 -t 8 -i source-media/hero-source.mp4 -an -vf "hqdn3d=2:1:3:3"
   `https://bladeurals.ru/`. При смене домена заменить **все** вхождения в `index.html`.
 - Страница пререндерится в статический HTML: важный контент должен быть в шаблоне, а не
   подгружаться только в браузере.
+- `public/robots.txt` (разрешает всё, указывает на sitemap) и `public/sitemap.xml` (одна страница
+  `/`). При смене домена обновить `Sitemap:` и `<loc>`. JSON-LD: `WebSite`, `Event` (с
+  `AggregateOffer` 250–800 ₽, `PreOrder`) и `SportsOrganization` (школа). Заглушек в разметке нет.
 
 ## 9. Деплой
 
