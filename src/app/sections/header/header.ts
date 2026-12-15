@@ -19,7 +19,7 @@ export class Header {
 
   protected readonly cta = { href: '#tickets', label: 'Купить билет' };
 
-  protected readonly secondary = { href: '#registration', label: 'Регистрация' };
+  protected readonly secondary = { href: 'https://bladeurals.ru/service', label: 'Регистрация' };
 
   protected readonly isMenuOpen = signal(false);
 
