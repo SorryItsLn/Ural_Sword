@@ -23,6 +23,7 @@ jobs:
       - name: Deploy to VPS
         run: |
           ssh \
+            -o IdentitiesOnly=yes \
             -i ~/.ssh/deploy_key \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
             "bash /var/www/my-app/Ural_Sword/deploy.sh"
