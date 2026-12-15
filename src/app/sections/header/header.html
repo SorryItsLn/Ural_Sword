@@ -11,12 +11,7 @@
         }
       </nav>
 
-      <app-ticket-button
-        class="header__cta"
-        shape="plain"
-        [href]="cta.href"
-        (click)="closeMenu()"
-      />
+      <app-ticket-button class="header__cta" shape="plain" (click)="closeMenu()" />
       <a class="header__secondary" [href]="secondary.href" (click)="closeMenu()">
         {{ secondary.label }}
       </a>
